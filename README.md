@@ -16,7 +16,7 @@ Predicting whether a person earns **more than $50K per year** from U.S. census d
 1. **Preprocessing pipeline** (`ColumnTransformer`): median and most-frequent imputation, standard scaling for numeric features, one-hot encoding for categorical features. It's fitted on the training set only.
 2. **Handling imbalance:** `class_weight='balanced'` for Logistic Regression. The SVMs are trained on a **balanced, undersampled** subset, which also keeps SVM training time manageable.
 3. **Supervised models:** Logistic Regression, Gaussian NB, Bernoulli NB, and Linear and RBF SVM tuned with grid search.
-4. **Unsupervised models:** K-Means and Agglomerative clustering, compared with the true labels.
+4. **Unsupervised models:** K-Means and Agglomerative clustering with dendrograms, compared with the true labels.
 5. **Evaluation:** because predicting "<=50K" for everyone already gives 76% accuracy, the main metric is **F1 for the >50K class**, together with ROC-AUC.
 
 ## Results
@@ -36,6 +36,10 @@ Predicting whether a person earns **more than $50K per year** from U.S. census d
 **Unsupervised:** K-Means only partly separates the classes (silhouette 0.10), because the two income groups overlap heavily. Single, complete and average linkage put 1,991 of 2,000 people in one cluster.
 
 <p align="center"><img src="images/pca_clusters.png" width="90%"/></p>
+
+The **dendrograms** (500-person sample) confirm this: every linkage method's top split isolates a handful of outliers instead of separating income groups.
+
+<p align="center"><img src="images/dendrograms.png" width="90%"/></p>
 
 ## Key takeaways
 - **Dealing with the imbalance matters most.** It gives recall above 83% on the >50K class for Logistic Regression and both SVMs.
